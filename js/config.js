@@ -15,7 +15,12 @@ window.CONFIG = {
   ],
   destaques: ["Interação com o público", "Repertório variado", "Carisma", "Animação", "Show adaptado a cada público"],
   estilos: ["Sertanejo", "Pagode", "MPB", "Pop nacional", "Grandes sucessos", "Outros conforme o repertório"],
-  fotos: [ /* { src: "assets/images/show1.jpg", legenda: "Show em ..." } */ ],
+  fotos: [{ src: "assets/images/imagem1.JPG", legenda: "Show ao vivo" },
+    { src: "assets/images/imagem2.JPEG", legenda: "Show ao vivo" },
+    { src: "assets/images/imagem3.jpg", legenda: "Show ao vivo" },
+    { src: "assets/images/imagem4.jpg", legenda: "Show ao vivo" },
+    { src: "assets/images/imagem5.JPG", legenda: "Show ao vivo" }
+  ],,
   videos: [ /* { url: "https://youtu.be/ID_DO_VIDEO", titulo: "Ao vivo", capa: "" } */ ],
   eventos: [
     { nome: "Casamentos", foto: "assets/images/imagem1.JPG" }, { nome: "Aniversários", foto: "assets/images/imagem2.JPEG" },
