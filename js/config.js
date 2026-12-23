@@ -15,7 +15,8 @@ window.CONFIG = {
   ],
   destaques: ["Interação com o público", "Repertório variado", "Carisma", "Animação", "Show adaptado a cada público"],
   estilos: ["Sertanejo", "Pagode", "MPB", "Pop nacional", "Grandes sucessos", "Outros conforme o repertório"],
-  fotos: [{ src: "assets/images/imagem1.JPG", legenda: "Casamentos" },
+  fotos: [
+    { src: "assets/images/imagem1.JPG", legenda: "Casamentos" },
     { src: "assets/images/imagem2.JPEG", legenda: "Aniversários" },
     { src: "assets/images/imagem3.jpg", legenda: "Bares e restaurantes" },
     { src: "assets/images/imagem4.jpg", legenda: "Eventos corporativos" },
