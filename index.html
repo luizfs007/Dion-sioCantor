@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DIONÍSIO | O Rei da Festa: cantor para eventos</title>
 <meta name="description" content="Música ao vivo, interação e muita diversão. Contrate DIONÍSIO para casamentos, aniversários, bares e eventos.">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#000000">
 <!-- Troque SEU-USUARIO e SEU-REPOSITORIO: o WhatsApp exige endereço completo -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -14,9 +14,10 @@
 <meta property="og:url" content="https://SEU-USUARIO.github.io/SEU-REPOSITORIO/">
 <meta property="og:image" content="https://SEU-USUARIO.github.io/SEU-REPOSITORIO/assets/images/compartilhamento.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/images/logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,800&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
 <header>
@@ -26,11 +27,14 @@
 </header>
 <main>
 <section id="inicio" class="capa">
+<div class="texto">
   <div class="marca grande"></div>
-  <h1><span data-t="nome"></span><small data-t="slogan"></small></h1>
+  <h1><span class="oculto" data-t="nome"></span><small data-t="slogan"></small></h1>
   <p class="chamada" data-t="chamada"></p>
   <p data-t="complemento"></p>
   <div class="acoes"><a class="btn" href="#orcamento">QUERO CONTRATAR</a><a class="btn vazado" href="#videos">ASSISTA AOS SHOWS</a></div>
+</div>
+<figure id="artista"><img src="assets/images/dionisio.jpg?v=2" alt="Cantor DIONÍSIO"></figure>
 </section>
 <section id="sobre"><h2>Muito mais que música. Uma experiência!</h2><div id="apresentacao"></div><ul id="destaques" class="lista"></ul><ul id="estilos" class="estilos"></ul></section>
 <section id="galeria"><h2>No palco</h2><div id="fotos" class="mosaico"></div></section>
@@ -60,7 +64,7 @@
 <a class="flutua btn" data-zap="Olá, DIONÍSIO! Vi seu site e quero saber sobre o show.">WhatsApp</a>
 <dialog id="lightbox"><img alt=""><p></p><div><button data-p="-1">Anterior</button><button data-p="0">Fechar</button><button data-p="1">Próxima</button></div></dialog>
 <div id="aviso" role="status"></div>
-<script src="js/config.js"></script>
-<script src="js/app.js"></script>
+<script src="js/config.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>
