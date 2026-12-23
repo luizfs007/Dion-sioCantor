@@ -133,3 +133,6 @@ header{border-bottom:0}
 .capa .texto{z-index:auto}
 @media(min-width:801px){#artista{z-index:-1;width:65%}}
 
+/* galeria em colunas */
+.mosaico{columns:3 260px}
+@media(max-width:800px){.mosaico{columns:1}}
