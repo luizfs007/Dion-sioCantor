@@ -3,7 +3,6 @@ window.CONFIG = {
   nome: "DIONÍSIO",
   slogan: "O REI DA FESTA.",
   logo: "assets/images/logo.png",
-  fotoArtista: "assets/images/dionisio.jpg", // sua foto, à direita na capa
   fotoCapa: "",                 // foto de palco (horizontal)
   whatsapp: "",                 // só números com 55 + DDD, ex.: 55DDNNNNNNNNN
   instagram: "",                // link completo
@@ -16,7 +15,7 @@ window.CONFIG = {
   ],
   destaques: ["Interação com o público", "Repertório variado", "Carisma", "Animação", "Show adaptado a cada público"],
   estilos: ["Sertanejo", "Pagode", "MPB", "Pop nacional", "Grandes sucessos", "Outros conforme o repertório"],
-  fotos: [ { src: "assets/images/show1.jpg", legenda: "DIONÍSIO ao vivo" }, /* { src: "assets/images/show1.jpg", legenda: "Show em ..." } */ ],
+  fotos: [ /* { src: "assets/images/show1.jpg", legenda: "Show em ..." } */ ],
   videos: [ /* { url: "https://youtu.be/ID_DO_VIDEO", titulo: "Ao vivo", capa: "" } */ ],
   eventos: [
     { nome: "Casamentos", foto: "" }, { nome: "Aniversários", foto: "" },
