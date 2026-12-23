@@ -86,3 +86,49 @@ footer .marca img{width:240px;height:auto}
 h2:after{content:"";display:block;width:80px;height:3px;margin-top:.8rem;background:var(--cromo)}
 .final h2:after{margin-inline:auto}
 @media(max-width:800px){.flutua{padding:.7rem 1rem;transition:opacity .3s}.flutua.escondido{opacity:0;visibility:hidden}}
+
+/* Capa: identidade à esquerda, foto à direita */
+.capa{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
+.capa .texto{display:flex;flex-direction:column;align-items:center;min-width:0}
+.marca.grande img{width:min(420px,100%)}
+h1 small{font-size:clamp(2rem,4.2vw,3.4rem)}
+/* moldura cromada por fora da foto */
+#artista{justify-self:center;padding:14px;min-width:min(320px,100%);min-height:240px;border:3px solid;border-image:var(--cromo) 1;display:grid;place-items:center;text-align:center;color:var(--prata)}
+#artista img{max-height:78vh;width:auto;height:auto}
+@media(max-width:800px){.capa{grid-template-columns:1fr}.marca.grande img{width:min(320px,80vw)}}
+
+/* Capa estilo palco: texto à esquerda, foto grande à direita misturada ao fundo */
+.capa{position:relative;display:block;text-align:left;min-height:calc(100vh - 85px)}
+.capa .texto{position:relative;z-index:1;width:46%;align-items:flex-start}
+.marca.grande img{width:min(440px,100%);margin:0 0 1rem}
+.capa .acoes{justify-content:flex-start}
+#artista{position:absolute;top:0;bottom:0;right:0;width:54%;min-width:0;padding:0;border:0;display:block}
+#artista img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+@media(max-width:800px){
+.capa{display:flex;flex-direction:column;padding-top:0;text-align:center}
+.capa .texto{width:100%;align-items:center}
+.marca.grande img{margin-inline:auto}
+.capa .acoes{justify-content:center}
+#artista{position:static;order:-1;width:100vw;aspect-ratio:4/5}
+#artista img{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}}
+@media(min-width:801px){.capa{padding-top:2rem;padding-bottom:3rem}.marca.grande img{width:min(340px,100%)}.acoes{margin-top:1.2rem}.capa .flutua{display:none}}
+#artista img{object-position:55% top}
+.mosaico{columns:auto 560px}
+@media(max-width:800px){#artista img{object-position:72% top}.mosaico{columns:1}}
+/* foto mais integrada ao logotipo */
+@media(min-width:801px){
+header{border-bottom:0}
+.capa{padding-left:3vw}
+.capa .texto{width:44%;align-items:center;text-align:center}
+.capa .acoes{justify-content:center}
+.marca.grande img{width:min(400px,92%);margin:0 auto .5rem}
+.capa .chamada{margin-top:1rem}
+#artista{width:68%}
+#artista img{object-position:50% top;-webkit-mask-image:linear-gradient(90deg,transparent,#0006 10%,#000 30%);mask-image:linear-gradient(90deg,transparent,#0006 10%,#000 30%)}}
+@media(max-width:800px){
+#artista img{-webkit-mask-image:linear-gradient(#000 68%,transparent 99%);mask-image:linear-gradient(#000 68%,transparent 99%)}
+.capa .texto{margin-top:-4.5rem}}
+/* sem z-index no texto: o fundo preto do logotipo se funde com a foto */
+.capa{isolation:isolate}
+.capa .texto{z-index:auto}
+@media(min-width:801px){#artista{z-index:-1;width:65%}}
