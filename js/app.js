@@ -1,0 +1,73 @@
+(() => {
+const C = window.CONFIG, $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const e = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const fundo = u => u ? `style="background-image:linear-gradient(#0003,#000c),url('${e(encodeURI(u))}')"` : "";
+const fill = (s, arr, fn) => $(s).innerHTML = arr.map(fn).join("");
+let timer;
+const aviso = t => { $("#aviso").textContent = t; clearTimeout(timer); timer = setTimeout(() => $("#aviso").textContent = "", 6000); };
+const zap = msg => {
+  const n = C.whatsapp.replace(/\D/g, "");
+  if (!n) return aviso("O WhatsApp do artista ainda não foi configurado (js/config.js).");
+  const url = `https://wa.me/${n}?text=${encodeURIComponent(msg)}`;
+  if (!window.open(url, "_blank")) location.href = url;
+};
+
+$$("[data-t]").forEach(el => el.textContent = C[el.dataset.t]);
+$$(".marca").forEach(el => {
+  const img = new Image();
+  img.alt = `${C.nome}, cantor`;
+  img.onerror = () => el.innerHTML = `<span class="sem-logo">Logotipo oficial: adicione ${e(C.logo)}</span>`;
+  img.src = C.logo;
+  el.append(img);
+});
+if (C.fotoCapa) $("#inicio").style.backgroundImage = `linear-gradient(90deg,#050505ee,#05050555),url("${encodeURI(C.fotoCapa)}")`;
+
+fill("#apresentacao", C.apresentacao, p => `<p>${e(p)}</p>`);
+fill("#destaques", C.destaques, p => `<li>${e(p)}</li>`);
+fill("#estilos", C.estilos, p => `<li>${e(p)}</li>`);
+
+if (C.fotos.length) fill("#fotos", C.fotos, (f, i) => `<button data-i="${i}"><img loading="lazy" src="${e(f.src)}" alt="${e(f.legenda || "Show de " + C.nome)}"></button>`);
+else fill("#fotos", [1,2,3,4,5,6], n => `<div class="demo">Espaço demonstrativo: foto de show ${n}</div>`);
+
+const ytId = u => (u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/) || [])[1];
+const videos = C.videos.filter(v => ytId(v.url));
+if (videos.length) fill("#listaVideos", videos, v => `<div><button class="video" data-v="${ytId(v.url)}" aria-label="Reproduzir ${e(v.titulo)}" ${fundo(v.capa || `https://i.ytimg.com/vi/${ytId(v.url)}/hqdefault.jpg`)}><span>▶ Assistir</span></button><p>${e(v.titulo)}</p></div>`);
+else fill("#listaVideos", [1], () => `<p class="demo">Os vídeos dos shows entram aqui em breve.</p>`);
+
+fill("#cardsEventos", C.eventos, v => `<article class="card" ${fundo(v.foto)}><h3>${e(v.nome)}</h3></article>`);
+fill("#planos", C.planos, p => `<article class="card"><h3>${e(p.nome)}</h3><p>${e(p.descricao)}</p><dl><dt>Duração</dt><dd>${e(p.duracao)}</dd><dt>Formação musical</dt><dd>${e(p.formacao)}</dd><dt>Estrutura</dt><dd>${e(p.estrutura)}</dd><dt>Características</dt><dd>${p.caracteristicas.map(e).join("<br>")}</dd><dt>Valor</dt><dd>${e(p.valor)}</dd></dl><a class="btn" data-zap="${e(`Olá, DIONÍSIO! Quero um orçamento do ${p.nome}.`)}">SOLICITAR ORÇAMENTO</a></article>`);
+
+if (C.depoimentos.length) fill("#listaDep", C.depoimentos, d => `<figure class="card">${d.foto ? `<img src="${e(d.foto)}" alt="" width="72">` : ""}<blockquote>${e(d.comentario)}</blockquote><figcaption><b>${e(d.nome)}</b><br>${e(d.evento)}</figcaption></figure>`);
+else fill("#listaDep", [1], () => `<p class="demo">Em breve, avaliações reais de quem contratou.</p>`);
+
+fill("#perguntas", C.faq, ([p, r]) => `<details><summary>${e(p)}</summary><p>${e(r)}</p></details>`);
+const opcoes = (nome, lista) => $(`[name="${nome}"]`).innerHTML = `<option value="">Selecione</option>` + lista.map(x => `<option>${e(x)}</option>`).join("");
+opcoes("Tipo de evento", [...C.eventos.map(x => x.nome), "Outro"]);
+opcoes("Formato", C.planos.map(x => x.nome));
+const hoje = new Date(); hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+$('[name="Data"]').min = hoje.toISOString().slice(0, 10);
+
+fill("#redes", [["Instagram", C.instagram], ["WhatsApp", C.whatsapp && "zap"], ["YouTube", C.youtube]], ([n, u]) =>
+  u === "zap" ? `<a href="#" data-zap="Olá, DIONÍSIO! Vim pelo rodapé do seu site.">${n}</a>` : u ? `<a href="${e(u)}" target="_blank" rel="noopener">${n}</a>` : `<span>${n} (a configurar)</span>`);
+$("#direitos").textContent = `© ${new Date().getFullYear()} ${C.nome}. Todos os direitos reservados.`;
+
+const lb = $("#lightbox"); let atual = 0;
+const mostra = i => { atual = (i + C.fotos.length) % C.fotos.length; const f = C.fotos[atual]; lb.querySelector("img").src = f.src; lb.querySelector("img").alt = f.legenda || ""; lb.querySelector("p").textContent = f.legenda || ""; };
+lb.addEventListener("keydown", ev => { if (ev.key === "ArrowLeft") mostra(atual - 1); if (ev.key === "ArrowRight") mostra(atual + 1); });
+
+const menu = $("#menu"), nav = $("#nav");
+menu.onclick = () => menu.setAttribute("aria-expanded", nav.classList.toggle("aberto"));
+document.addEventListener("click", ev => {
+  const t = s => ev.target.closest(s);
+  if (t("nav a")) { nav.classList.remove("aberto"); menu.setAttribute("aria-expanded", false); }
+  if (t("[data-zap]")) { ev.preventDefault(); zap(t("[data-zap]").dataset.zap); }
+  if (t("[data-i]")) { mostra(+t("[data-i]").dataset.i); lb.showModal(); }
+  if (t("[data-p]")) { const p = +t("[data-p]").dataset.p; p ? mostra(atual + p) : lb.close(); }
+  if (t("[data-v]")) t("[data-v]").outerHTML = `<iframe class="video" src="https://www.youtube-nocookie.com/embed/${t("[data-v]").dataset.v}?autoplay=1" title="Vídeo do show" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+});
+$("#form").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const linhas = [...new FormData(ev.target)].filter(([, v]) => v.trim()).map(([k, v]) => `*${k}:* ${k === "Data" ? v.split("-").reverse().join("/") : v.trim()}`);
+  zap(`Olá, DIONÍSIO! Quero um orçamento pelo formulário do site.\n\n${linhas.join("\n")}`);
+});
+})();

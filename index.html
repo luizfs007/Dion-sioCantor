@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIONÍSIO | O Rei da Festa: cantor para eventos</title>
+<meta name="description" content="Música ao vivo, interação e muita diversão. Contrate DIONÍSIO para casamentos, aniversários, bares e eventos.">
+<meta name="theme-color" content="#050505">
+<!-- Troque SEU-USUARIO e SEU-REPOSITORIO: o WhatsApp exige endereço completo -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="DIONÍSIO | O Rei da Festa">
+<meta property="og:description" content="Você cuida dos convidados. Eu cuido da festa!">
+<meta property="og:url" content="https://SEU-USUARIO.github.io/SEU-REPOSITORIO/">
+<meta property="og:image" content="https://SEU-USUARIO.github.io/SEU-REPOSITORIO/assets/images/compartilhamento.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,800&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <a href="#inicio" class="marca"></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav"><a href="#sobre">O show</a><a href="#galeria">Fotos</a><a href="#videos">Vídeos</a><a href="#formatos">Formatos</a><a href="#faq">Dúvidas</a><a href="#orcamento">Orçamento</a></nav>
+</header>
+<main>
+<section id="inicio" class="capa">
+  <div class="marca grande"></div>
+  <h1><span data-t="nome"></span><small data-t="slogan"></small></h1>
+  <p class="chamada" data-t="chamada"></p>
+  <p data-t="complemento"></p>
+  <div class="acoes"><a class="btn" href="#orcamento">QUERO CONTRATAR</a><a class="btn vazado" href="#videos">ASSISTA AOS SHOWS</a></div>
+</section>
+<section id="sobre"><h2>Muito mais que música. Uma experiência!</h2><div id="apresentacao"></div><ul id="destaques" class="lista"></ul><ul id="estilos" class="estilos"></ul></section>
+<section id="galeria"><h2>No palco</h2><div id="fotos" class="mosaico"></div></section>
+<section id="videos"><h2>Sinta a energia do show!</h2><div id="listaVideos" class="grade"></div></section>
+<section id="eventos"><h2>Onde a festa acontece</h2><div id="cardsEventos" class="grade eventos"></div></section>
+<section id="formatos"><h2>Formatos de show</h2><div id="planos" class="grade"></div></section>
+<section id="depoimentos"><h2>Quem contratou conta</h2><div id="listaDep" class="grade"></div></section>
+<section id="como"><h2>Como contratar</h2><ol class="passos"><li>Escolha o formato do show.</li><li>Informe os detalhes do evento.</li><li>Receba seu orçamento.</li><li>Reserve sua data e prepare a festa!</li></ol></section>
+<section id="orcamento"><h2>Peça seu orçamento</h2>
+<form id="form">
+  <label>Nome*<input name="Nome" required autocomplete="name"></label>
+  <label>WhatsApp*<input name="WhatsApp" type="tel" required pattern="[\d\s\(\)\+\-]{10,20}" title="Informe DDD e número"></label>
+  <label>Tipo de evento*<select name="Tipo de evento" required></select></label>
+  <label>Data*<input name="Data" type="date" required></label>
+  <label>Cidade*<input name="Cidade" required></label>
+  <label>Estado*<input name="Estado" required maxlength="2" placeholder="UF"></label>
+  <label>Local<input name="Local"></label>
+  <label>Convidados (aprox.)<input name="Convidados" type="number" min="1"></label>
+  <label class="larga">Formato de show*<select name="Formato" required></select></label>
+  <label class="larga">Informações adicionais<textarea name="Informações" rows="4"></textarea></label>
+  <button class="btn larga">QUERO MEU ORÇAMENTO!</button>
+</form></section>
+<section id="faq"><h2>Perguntas frequentes</h2><div id="perguntas"></div></section>
+<section class="final"><h2>Seu evento merece uma festa de verdade!</h2><p>Prepare os convidados, porque a diversão fica por minha conta!</p><a class="btn" data-zap="Olá, DIONÍSIO! Vamos fechar esse show? Vim pelo final do seu site.">VAMOS FECHAR ESSE SHOW?</a></section>
+</main>
+<footer><div class="marca"></div><p><b data-t="nome"></b><br><span data-t="slogan"></span></p><p id="redes"></p><small id="direitos"></small></footer>
+<a class="flutua btn" data-zap="Olá, DIONÍSIO! Vi seu site e quero saber sobre o show.">WhatsApp</a>
+<dialog id="lightbox"><img alt=""><p></p><div><button data-p="-1">Anterior</button><button data-p="0">Fechar</button><button data-p="1">Próxima</button></div></dialog>
+<div id="aviso" role="status"></div>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
