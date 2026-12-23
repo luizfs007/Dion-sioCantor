@@ -132,3 +132,4 @@ header{border-bottom:0}
 .capa{isolation:isolate}
 .capa .texto{z-index:auto}
 @media(min-width:801px){#artista{z-index:-1;width:65%}}
+
