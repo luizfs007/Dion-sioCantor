@@ -18,9 +18,9 @@ window.CONFIG = {
   fotos: [ /* { src: "assets/images/show1.jpg", legenda: "Show em ..." } */ ],
   videos: [ /* { url: "https://youtu.be/ID_DO_VIDEO", titulo: "Ao vivo", capa: "" } */ ],
   eventos: [
-    { nome: "Casamentos", foto: "imagem1.JPG" }, { nome: "Aniversários", foto: "imagem2.JPEG" },
-    { nome: "Bares e restaurantes", foto: "imagem3.jpg" }, { nome: "Eventos corporativos", foto: "imagem4.jpg" },
-    { nome: "Confraternizações", foto: "imagem5.JPG" }, { nome: "Festas particulares", foto: "" },
+    { nome: "Casamentos", foto: "assets/images/imagem1.JPG" }, { nome: "Aniversários", foto: "assets/images/imagem2.JPEG" },
+    { nome: "Bares e restaurantes", foto: "assets/images/imagem3.jpg" }, { nome: "Eventos corporativos", foto: "assets/images/imagem4.jpg" },
+    { nome: "Confraternizações", foto: "assets/images/imagem5.JPG" }, { nome: "Festas particulares", foto: "" },
     { nome: "Eventos públicos", foto: "" }
   ],
   planos: [
