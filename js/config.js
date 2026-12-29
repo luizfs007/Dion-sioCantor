@@ -1,20 +1,20 @@
 // EDITE AQUI. Fotos: coloque em assets/images/ e informe o caminho, ex.: "assets/images/show1.jpg"
 window.CONFIG = {
   nome: "DIONÍSIO",
-  slogan: "O REI DA FESTA.",
+  slogan: "REI DA FESTA.",
   logo: "assets/images/logo.png",
   fotoCapa: "",                 // foto de palco (horizontal)
   whatsapp: "",                 // só números com 55 + DDD, ex.: 55DDNNNNNNNNN
   instagram: "",                // link completo
   youtube: "",                  // link completo do canal
-  chamada: "Você cuida dos convidados. Eu cuido da festa!",
-  complemento: "Música ao vivo, interação e muita diversão para transformar seu evento em uma experiência inesquecível.",
+  chamada: "Há 10 anos fazendo a bagunça da galera!",
+  complemento: "Muito mais que um show, uma experiência que contagia os convidados e faz os noivos VIVEREM cada momento intensamente!",
   apresentacao: [
     "DIONÍSIO é um cantor versátil, animado, carismático e extrovertido. Ele canta, conversa, chama o público para perto e transforma a apresentação em diversão.",
     "O repertório passeia por vários estilos e se adapta a cada público e a cada tipo de evento."
   ],
   destaques: ["Interação com o público", "Repertório variado", "Carisma", "Animação", "Show adaptado a cada público"],
-  estilos: ["Sertanejo", "Pagode", "MPB", "Pop nacional", "Grandes sucessos", "Outros conforme o repertório"],
+  estilos: ["Sertanejo", "Pagode", "Axé", "MPB", "Pop"],
   fotos: [
     { src: "assets/images/imagem1.JPG", legenda: "Casamentos" },
     { src: "assets/images/imagem2.JPEG", legenda: "Aniversários" },
@@ -28,14 +28,6 @@ window.CONFIG = {
     { nome: "Bares e restaurantes", foto: "" }, { nome: "Eventos corporativos", foto: "" },
     { nome: "Confraternizações", foto: "" }, { nome: "Festas particulares", foto: "" },
     { nome: "Eventos públicos", foto: "" }
-  ],
-  planos: [
-    { nome: "Show Acústico", descricao: "Apresentação intimista e descontraída, ideal para ambientes menores, bares, restaurantes e eventos particulares.",
-      duracao: "A combinar", formacao: "A combinar", estrutura: "A combinar", caracteristicas: ["Clima próximo do público", "Para ambientes menores"], valor: "Sob consulta" },
-    { nome: "Show Completo", descricao: "Apresentação com estrutura musical ampliada, repertório variado e muita interação com o público.",
-      duracao: "A combinar", formacao: "A combinar", estrutura: "A combinar", caracteristicas: ["Repertório variado", "Muita interação"], valor: "Sob consulta" },
-    { nome: "Show Personalizado", descricao: "Uma apresentação desenvolvida de acordo com o perfil do evento, o público e as necessidades do contratante.",
-      duracao: "A combinar", formacao: "A combinar", estrutura: "A combinar", caracteristicas: ["Planejado para o seu evento", "Repertório sob medida"], valor: "Sob consulta" }
   ],
   depoimentos: [ /* somente avaliações reais: { nome: "", comentario: "", evento: "", foto: "" } */ ],
   faq: [
