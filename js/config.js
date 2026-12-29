@@ -20,7 +20,7 @@ window.CONFIG = {
     { src: "assets/images/imagem2.JPEG", legenda: "Aniversários" },
     { src: "assets/images/imagem3.jpg", legenda: "Bares e restaurantes" },
     { src: "assets/images/imagem4.jpg", legenda: "Eventos corporativos" },
-    { src: "assets/images/imagem5.JPG", legenda: "Confraternizações" }
+    { src: "assets/images/imagem5.jpg", legenda: "Confraternizações" }
   ],
   videos: [ /* { url: "https://youtu.be/ID_DO_VIDEO", titulo: "Ao vivo", capa: "" } */ ],
   eventos: [
