@@ -166,4 +166,3 @@ header{border-bottom:0}
 .zapbtn{min-height:58px;border-radius:99px!important;background:#25D366!important;color:#05220f!important;font-weight:600;transition:transform .2s,box-shadow .2s}
 .zapbtn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #25d36655}
 #como,#formatos,a[href="#formatos"]{display:none!important}
-#fotos img[src*="imagem2"]{object-fit:contain!important;background:#000}
