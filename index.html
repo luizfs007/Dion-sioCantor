@@ -71,6 +71,23 @@
 </style>
 <style>#eventos{display:none!important}</style>
 <style>#fotos>*{height:auto!important;aspect-ratio:2/3;padding:0!important}#fotos img{object-position:center!important}</style>
+<style>
+#depoimentos h2{max-width:none;margin-inline:auto;text-align:center}
+#depoimentos h2:after{margin-inline:auto}
+.prints{columns:2;column-gap:2.5rem;max-width:780px;margin:3rem auto 0}
+.print{position:relative;break-inside:avoid;display:inline-block;width:100%;margin:0 0 3rem;padding-top:34px}
+.print:nth-child(3){margin-top:1.5rem}
+.print:before{content:"";position:absolute;top:0;left:14px;right:22%;height:34px;border:solid #aeb4bc;border-width:3px 3px 0}
+.print:after{content:"”";position:absolute;top:-30px;left:0;padding:0 6px;font:800 5rem/1 Cinzel,serif;color:#fff;background:linear-gradient(#000,#000) center 30px/100% 22px no-repeat}
+.print img{width:100%;height:auto;border:1px solid #454a51;border-radius:10px}
+.print span{display:none}
+.print.vazio span{display:grid;place-items:center;min-height:200px;padding:1rem;text-align:center;background:#1b1d20;border:1px solid #454a51;border-radius:10px;color:#aeb4bc}
+@media(max-width:600px){.prints{columns:1}}
+</style>
+<style>
+.prints{columns:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.print{width:min(360px,100%)}
+</style>
 </head>
 <body>
 <header>
@@ -103,7 +120,15 @@
 </section>
 <section id="eventos"><h2>Onde a festa acontece</h2><div id="cardsEventos" class="grade eventos"></div></section>
 <section id="formatos"><h2>Formatos de show</h2><div id="planos" class="grade"></div></section>
-<section id="depoimentos"><h2>Quem contratou conta</h2><div id="listaDep" class="grade"></div></section>
+<section id="depoimentos"><h2>Quem Já Viveu, Recomenda!</h2>
+<div class="prints">
+<figure class="print"><img src="assets/images/depoimento1.jpg" alt="Mensagem de cliente 1" loading="lazy" onerror="this.parentNode.remove()"><span>Espaço para o print real 1</span></figure>
+<figure class="print"><img src="assets/images/depoimento2.jpg" alt="Mensagem de cliente 2" loading="lazy" onerror="this.parentNode.remove()"><span>Espaço para o print real 2</span></figure>
+<figure class="print"><img src="assets/images/depoimento3.jpg" alt="Mensagem de cliente 3" loading="lazy" onerror="this.parentNode.remove()"><span>Espaço para o print real 3</span></figure>
+<figure class="print"><img src="assets/images/depoimento4.jpg" alt="Mensagem de cliente 4" loading="lazy" onerror="this.parentNode.remove()"><span>Espaço para o print real 4</span></figure>
+</div>
+<div id="listaDep" hidden></div>
+</section>
 <section id="como"><h2>Como contratar</h2><ol class="passos"><li>Escolha o formato do show.</li><li>Informe os detalhes do evento.</li><li>Receba seu orçamento.</li><li>Reserve sua data e prepare a festa!</li></ol></section>
 <section id="orcamento">
 <h2>Peça seu orçamento</h2>
