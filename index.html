@@ -22,7 +22,7 @@
 #fotos>*{height:170px!important;margin:0!important;overflow:hidden}
 #fotos img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
 @media(max-width:800px){#fotos{grid-template-columns:1fr 1fr!important;gap:.5rem}#fotos>*{height:130px!important}}
-@media(min-width:801px){#fotos{grid-template-columns:repeat(5,minmax(0,1fr))!important}#fotos>*{height:min(240px,45vh)!important}}
+@media(min-width:801px){#fotos{grid-template-columns:repeat(5,minmax(0,1fr))!important}#fotos>*{height:auto!important}}
 </style>
 <style>
 .flutua{display:none!important}
@@ -70,6 +70,7 @@
 .yt:hover .play,.yt:focus-visible .play{background:#fff;color:#000;transform:scale(1.07)}
 </style>
 <style>#eventos{display:none!important}</style>
+<style>#fotos>*{height:auto!important;aspect-ratio:2/3;padding:0!important}#fotos img{object-position:center!important}</style>
 </head>
 <body>
 <header>
