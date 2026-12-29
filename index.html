@@ -55,6 +55,20 @@
 .rodape-social .lema{font-family:Inter,system-ui,sans-serif;font-weight:400;font-size:clamp(.65rem,2.6vw,.8rem);letter-spacing:.32em;color:#8d939b}
 #direitos{display:none}
 </style>
+<style>
+.clips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.clip{position:relative;aspect-ratio:9/16;background:#24272b;display:grid;place-items:center;color:#aeb4bc;overflow:hidden}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mais{text-align:center;margin-top:2rem}
+@media(max-width:800px){.clips{grid-template-columns:1fr 1fr;gap:.5rem}}
+</style>
+<style>
+.yt{display:inline-flex;align-items:center;gap:1.1rem;text-align:left;text-decoration:none}
+.yt .play{flex:none;width:64px;height:64px;border-radius:50%;border:2px solid #d9dde2;display:grid;place-items:center;font-size:1.2rem;color:#fff;transition:background .25s,color .25s,transform .25s}
+.yt small{display:block;color:#aeb4bc;font-size:.95rem}
+.yt strong{display:block;color:#fff;font-family:Cinzel,serif;font-size:clamp(1rem,4vw,1.35rem)}
+.yt:hover .play,.yt:focus-visible .play{background:#fff;color:#000;transform:scale(1.07)}
+</style>
 </head>
 <body>
 <header>
@@ -75,7 +89,16 @@
 </section>
 <section id="sobre"><h2>Muito mais que música. Uma experiência!</h2><div id="apresentacao"></div><ul id="destaques" class="lista"></ul><ul id="estilos" class="estilos"></ul></section>
 <section id="galeria"><h2>No palco</h2><div id="fotos" class="mosaico"></div></section>
-<section id="videos"><h2>Sinta a energia do show!</h2><div id="listaVideos" class="grade"></div></section>
+<section id="videos"><h2>Sinta a energia do show!</h2>
+<div class="clips">
+<div class="clip"><span>Vídeo 1</span><video src="assets/videos/video1.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Trecho de show 1"></video></div>
+<div class="clip"><span>Vídeo 2</span><video src="assets/videos/video2.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Trecho de show 2"></video></div>
+<div class="clip"><span>Vídeo 3</span><video src="assets/videos/video3.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Trecho de show 3"></video></div>
+<div class="clip"><span>Vídeo 4</span><video src="assets/videos/video4.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Trecho de show 4"></video></div>
+</div>
+<p class="mais"><a class="yt" href="https://www.youtube.com/@DionisioCantor-i5b" target="_blank" rel="noopener"><span class="play"><i class="fa-solid fa-play" aria-hidden="true"></i></span><span><small>Veja esse e outros vídeos completos</small><strong>na minha página do YouTube →</strong></span></a></p>
+<div id="listaVideos" hidden></div>
+</section>
 <section id="eventos"><h2>Onde a festa acontece</h2><div id="cardsEventos" class="grade eventos"></div></section>
 <section id="formatos"><h2>Formatos de show</h2><div id="planos" class="grade"></div></section>
 <section id="depoimentos"><h2>Quem contratou conta</h2><div id="listaDep" class="grade"></div></section>
