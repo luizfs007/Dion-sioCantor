@@ -102,3 +102,29 @@ if (window.CONFIG.fotos.length) {
   trilho.addEventListener("scroll", conta);
   conta();
 }
+
+// seção de apresentação: ritmos no topo e diferenciais em cartões
+(() => {
+  const secao = document.querySelector("#sobre");
+  secao.prepend(secao.querySelector("#estilos"));
+  secao.querySelector("h2").innerHTML = "Muito mais que música,<br>uma Experiência!";
+  secao.querySelector("#apresentacao").textContent = "DIONÍSIO canta, conversa, chama o público para perto e transforma a apresentação em diversão.";
+  const icones = ["comments", "music", "star", "bolt", "users"];
+  secao.querySelectorAll("#destaques li").forEach((li, i) => li.insertAdjacentHTML("afterbegin", `<i class="fa-solid fa-${icones[i % 5]}" aria-hidden="true"></i>`));
+  const estilo = document.createElement("style");
+  estilo.textContent = `#sobre{text-align:center}
+#sobre h2{max-width:none;margin-inline:auto}#sobre h2:after{margin-inline:auto}
+#sobre #estilos{justify-content:center;margin:0 0 2rem}
+#sobre #estilos li{border:1px solid #454a51;border-radius:99px;padding:.35rem 1.2rem}
+#sobre #destaques{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:2rem}
+#sobre #destaques li{flex:1 1 180px;max-width:230px;padding:1.75rem .75rem;border:1px solid #454a51;border-radius:16px;background:linear-gradient(160deg,#24272b,#0a0b0c);font-size:1.1rem}
+#sobre #destaques i{display:block;font-size:1.9rem;margin-bottom:.9rem;color:#d9dde2}
+#sobre{padding:3.5rem max(1.25rem,calc((100% - 1088px)/2))}
+#sobre h2{font-size:clamp(1.7rem,4.6vw,46px);line-height:1.15;margin-bottom:1.1rem}#sobre h2:after{display:none}
+#sobre #apresentacao p{max-width:none;margin:0;font-size:18px}
+#sobre #estilos li{color:#d9dde2;font-size:18px}
+#sobre #destaques{gap:14px}
+#sobre #destaques li{flex:1 1 0;min-width:170px;min-height:160px;padding:28px 12px;font-size:18px;color:#fff}
+@media(max-width:600px){#sobre #destaques li{flex:1 1 40%;min-width:0}}`;
+  document.head.append(estilo);
+})();
