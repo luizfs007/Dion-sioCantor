@@ -16,18 +16,18 @@ window.CONFIG = {
   destaques: ["Interação com o público", "Repertório variado", "Carisma", "Animação", "Show adaptado a cada público"],
   estilos: ["Sertanejo", "Pagode", "Axé", "MPB", "Pop"],
   fotos: [
-    { src: "assets/images/imagem1.JPG", legenda: "Casamentos" },
-    { src: "assets/images/imagem2.JPEG", legenda: "Aniversários" },
-    { src: "assets/images/imagem3.jpg", legenda: "Bares e restaurantes" },
-    { src: "assets/images/imagem4.jpg", legenda: "Eventos corporativos" },
-    { src: "assets/images/imagem5.jpg", legenda: "Confraternizações" }
+    { src: "assets/images/imagem1.JPEG", legenda: "" },
+    { src: "assets/images/imagem2.JPEG", legenda: "" },
+    { src: "assets/images/imagem3.jpeg", legenda: "" },
+    { src: "assets/images/imagem4.jpeg", legenda: "" },
+    { src: "assets/images/imagem5.jpeg", legenda: "" }
   ],
   videos: [ /* { url: "https://youtu.be/ID_DO_VIDEO", titulo: "Ao vivo", capa: "" } */ ],
   eventos: [
-    { nome: "Casamentos", foto: "" }, { nome: "Aniversários", foto: "" },
-    { nome: "Bares e restaurantes", foto: "" }, { nome: "Eventos corporativos", foto: "" },
-    { nome: "Confraternizações", foto: "" }, { nome: "Festas particulares", foto: "" },
-    { nome: "Eventos públicos", foto: "" }
+    { nome: "", foto: "" }, { nome: "", foto: "" },
+    { nome: "", foto: "" }, { nome: "", foto: "" },
+    { nome: "", foto: "" }, { nome: "", foto: "" },
+    { nome: "", foto: "" }
   ],
   depoimentos: [ /* somente avaliações reais: { nome: "", comentario: "", evento: "", foto: "" } */ ],
   faq: [
