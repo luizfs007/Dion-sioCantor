@@ -86,9 +86,9 @@ if (window.CONFIG.fotos.length) {
   estilo.textContent = `.palco{position:relative}
 .trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .trilho::-webkit-scrollbar{display:none}
-.trilho button{flex:0 0 100%;height:min(75vh,680px);padding:0;background:#000;scroll-snap-align:center}
+.trilho button{flex:0 0 100%;height:clamp(320px,calc(100vh - 270px),680px);padding:0;background:#000;scroll-snap-align:center}
 .trilho img{width:100%;height:100%;object-fit:contain}
-.seta{position:absolute;top:calc(min(75vh,680px)/2 - 28px);width:56px;height:56px;padding:0;border-radius:50%;border:1px solid #d9dde2;background:#000b;font-size:2rem;line-height:1;z-index:1}
+.seta{position:absolute;top:calc(clamp(320px,calc(100vh - 270px),680px)/2 - 28px);width:56px;height:56px;padding:0;border-radius:50%;border:1px solid #d9dde2;background:#000b;font-size:2rem;line-height:1;z-index:1}
 .ant{left:.75rem}.prox{right:.75rem}
 .palco p{text-align:center;margin-top:.75rem;color:#aeb4bc}
 @media(max-width:800px){.trilho button{height:60vh}.seta{top:calc(30vh - 22px);width:44px;height:44px}}`;
@@ -163,3 +163,21 @@ if (window.CONFIG.fotos.length) {
 @media(max-width:800px){.clips{gap:.75rem}.clip{border-radius:20px}}`;
   document.head.append(estilo);
 })();
+
+// botões e menu: enquadram o conteúdo da seção no centro da tela
+document.querySelectorAll(".print img").forEach(i => i.loading = "eager"); // evita a página "pular" durante a rolagem
+document.addEventListener("click", ev => {
+  const link = ev.target.closest('a[href^="#"]');
+  const alvo = link && link.getAttribute("href").length > 1 && document.querySelector(link.getAttribute("href"));
+  if (!alvo) return;
+  ev.preventDefault();
+  const topo = document.querySelector("header").offsetHeight;
+  let y = 0;
+  if (alvo.id !== "inicio") {
+    const partes = [...alvo.children].map(c => c.getBoundingClientRect()).filter(r => r.height > 0);
+    const inicio = Math.min(...partes.map(r => r.top)) + scrollY, fim = Math.max(...partes.map(r => r.bottom)) + scrollY;
+    const sobra = innerHeight - topo - (fim - inicio);
+    y = inicio - topo - (sobra > 0 ? sobra / 2 : 12); // se não couber inteira, começa pelo título
+  }
+  scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+});
