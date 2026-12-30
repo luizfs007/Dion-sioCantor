@@ -102,6 +102,15 @@ if (window.CONFIG.fotos.length) {
   trilho.addEventListener("scroll", conta);
   conta();
 
+  // troca automática a cada 4 segundos; pausa com o mouse ou o dedo sobre a foto e com a foto ampliada
+  let parado = false, visivel = false;
+  ["mouseenter", "touchstart", "focusin"].forEach(ev => palco.addEventListener(ev, () => parado = true, { passive: true }));
+  ["mouseleave", "touchend", "touchcancel", "focusout"].forEach(ev => palco.addEventListener(ev, () => parado = false));
+  new IntersectionObserver(([x]) => visivel = x.isIntersecting, { threshold: 0.4 }).observe(palco);
+  setInterval(() => {
+    if (visivel && !parado && !document.hidden && !document.querySelector("#lightbox").open) anda(1);
+  }, 4000);
+
   // fotos novas em sequência: imagem6, imagem7... entram sozinhas
   const testar = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(src); i.onerror = () => ok(null); i.src = src; });
   (async () => {
