@@ -198,3 +198,19 @@ document.addEventListener("click", ev => {
 
 // ícone da aba: usa o arquivo que está em assets/images
 document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(l => l.href = "assets/images/favicon.png?v=2");
+
+// botões da capa e do final: contorno cromado
+(() => {
+  const estilo = document.createElement("style");
+  estilo.textContent = `.capa .acoes .btn,.final .btn{border:4px solid transparent!important;border-radius:99px;color:#fff;padding:.85rem 1.8rem;
+background:linear-gradient(#000,#000) padding-box,linear-gradient(145deg,#fff,#6d727a 30%,#d9dde2 55%,#3b3f45 75%,#fff) border-box!important;transition:box-shadow .25s,transform .25s}
+.capa .acoes .btn:hover,.final .btn:hover{box-shadow:0 0 22px #d9dde266;transform:translateY(-2px)}`;
+  document.head.append(estilo);
+})();
+
+// capa: mesma posição do bloco, sem o quadro preto atrás do logotipo
+(() => {
+  const estilo = document.createElement("style");
+  estilo.textContent = `@media(min-width:801px){.capa .texto{transform:none!important;left:max(0px,40vw - 66vh);top:5vh}}`;
+  document.head.append(estilo);
+})();
