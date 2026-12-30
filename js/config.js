@@ -1,7 +1,7 @@
 // EDITE AQUI. Fotos: coloque em assets/images/ e informe o nome EXATO do arquivo
 window.CONFIG = {
   nome: "DIONÍSIO",
-  slogan: "REI DA FESTA.",
+  slogan: "REI DA FESTA",
   logo: "assets/images/logo.png",
   fotoCapa: "",                 // foto de palco (horizontal)
   whatsapp: "5527997582193",    // só números com 55 + DDD
