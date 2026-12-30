@@ -102,11 +102,11 @@ if (window.CONFIG.fotos.length) {
   trilho.addEventListener("scroll", conta);
   conta();
 
-  // troca automática a cada 4 segundos; pausa com o mouse ou o dedo sobre a foto e com a foto ampliada
+  // troca automática a cada 4 segundos; pausa com o dedo sobre a foto e com a foto ampliada
   let parado = false, visivel = false;
-  ["mouseenter", "touchstart", "focusin"].forEach(ev => palco.addEventListener(ev, () => parado = true, { passive: true }));
-  ["mouseleave", "touchend", "touchcancel", "focusout"].forEach(ev => palco.addEventListener(ev, () => parado = false));
-  new IntersectionObserver(([x]) => visivel = x.isIntersecting, { threshold: 0.4 }).observe(palco);
+  ["touchstart"].forEach(ev => palco.addEventListener(ev, () => parado = true, { passive: true }));
+  ["touchend", "touchcancel"].forEach(ev => palco.addEventListener(ev, () => parado = false));
+  new IntersectionObserver(([x]) => visivel = x.isIntersecting, { threshold: 0.2 }).observe(palco);
   setInterval(() => {
     if (visivel && !parado && !document.hidden && !document.querySelector("#lightbox").open) anda(1);
   }, 4000);
