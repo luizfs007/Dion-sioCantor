@@ -1,12 +1,12 @@
-// EDITE AQUI. Fotos: coloque em assets/images/ e informe o caminho, ex.: "assets/images/show1.jpg"
+// EDITE AQUI. Fotos: coloque em assets/images/ e informe o nome EXATO do arquivo
 window.CONFIG = {
   nome: "DIONÍSIO",
   slogan: "REI DA FESTA.",
   logo: "assets/images/logo.png",
   fotoCapa: "",                 // foto de palco (horizontal)
-  whatsapp: "",                 // só números com 55 + DDD, ex.: 55DDNNNNNNNNN
-  instagram: "",                // link completo
-  youtube: "",                  // link completo do canal
+  whatsapp: "5527997582193",    // só números com 55 + DDD
+  instagram: "https://www.instagram.com/dionisiocantor",
+  youtube: "https://www.youtube.com/@DionisioCantor-i5b",
   chamada: "Há 10 anos fazendo a bagunça da galera!",
   complemento: "Muito mais que um show, uma experiência que contagia os convidados e faz os noivos VIVEREM cada momento intensamente!",
   apresentacao: [
@@ -22,19 +22,14 @@ window.CONFIG = {
     { src: "assets/images/imagem4.jpeg", legenda: "" },
     { src: "assets/images/imagem5.jpeg", legenda: "" }
   ],
-  videos: [ /* { url: "https://youtu.be/ID_DO_VIDEO", titulo: "Ao vivo", capa: "" } */ ],
-  eventos: [
-    { nome: "", foto: "" }, { nome: "", foto: "" },
-    { nome: "", foto: "" }, { nome: "", foto: "" },
-    { nome: "", foto: "" }, { nome: "", foto: "" },
-    { nome: "", foto: "" }
-  ],
-  depoimentos: [ /* somente avaliações reais: { nome: "", comentario: "", evento: "", foto: "" } */ ],
+  videos: [],
+  eventos: [],
+  planos: [],                   // não apagar, mesmo vazio
+  depoimentos: [],
   faq: [
-    ["Como contratar o DIONÍSIO?", "Escolha um formato, preencha o formulário e envie pelo WhatsApp para receber o orçamento."],
-    ["O repertório pode ser personalizado?", "Conte no formulário o estilo do seu público e suas músicas indispensáveis para combinarmos o repertório."],
+    ["Como contratar o DIONÍSIO?", "Preencha o formulário de orçamento e envie pelo WhatsApp."],
+    ["O repertório pode ser personalizado?", "Conte o estilo do seu público e suas músicas indispensáveis para combinarmos o repertório."],
     ["Atende outras cidades?", "Informe a cidade do evento para consultar disponibilidade e deslocamento."],
-    ["Quais formatos de show estão disponíveis?", "Show Acústico, Show Completo e Show Personalizado."],
     ["Com quanto tempo de antecedência devo reservar?", "Quanto antes, melhor. Consulte a sua data pelo WhatsApp."],
     ["Como consultar valores e disponibilidade?", "Envie o formulário de orçamento com os detalhes do evento."]
   ]
