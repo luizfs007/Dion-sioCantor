@@ -71,3 +71,34 @@ $("#form").addEventListener("submit", ev => {
   zap(`Olá, DIONÍSIO! Quero um orçamento pelo formulário do site.\n\n${linhas.join("\n")}`);
 });
 })();
+// no celular, o botão flutuante não cobre os botões da capa
+new IntersectionObserver(([x]) => document.querySelector(".flutua").classList.toggle("escondido", x.isIntersecting)).observe(document.querySelector(".capa .acoes"));
+
+
+// "No palco": carrossel com fotos grandes e inteiras
+if (window.CONFIG.fotos.length) {
+  const velho = document.querySelector("#fotos");
+  const palco = document.createElement("div");
+  palco.className = "palco";
+  palco.innerHTML = `<div class="trilho">${window.CONFIG.fotos.map((f, i) => `<button data-i="${i}" aria-label="Ampliar foto ${i + 1}"><img src="${encodeURI(f.src)}" alt="Show de Dionísio, foto ${i + 1}"></button>`).join("")}</div><button class="seta ant" aria-label="Foto anterior">‹</button><button class="seta prox" aria-label="Próxima foto">›</button><p></p>`;
+  velho.replaceWith(palco);
+  const estilo = document.createElement("style");
+  estilo.textContent = `.palco{position:relative}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.trilho button{flex:0 0 100%;height:min(75vh,680px);padding:0;background:#000;scroll-snap-align:center}
+.trilho img{width:100%;height:100%;object-fit:contain}
+.seta{position:absolute;top:calc(min(75vh,680px)/2 - 28px);width:56px;height:56px;padding:0;border-radius:50%;border:1px solid #d9dde2;background:#000b;font-size:2rem;line-height:1;z-index:1}
+.ant{left:.75rem}.prox{right:.75rem}
+.palco p{text-align:center;margin-top:.75rem;color:#aeb4bc}
+@media(max-width:800px){.trilho button{height:60vh}.seta{top:calc(30vh - 22px);width:44px;height:44px}}`;
+  document.head.append(estilo);
+  const trilho = palco.querySelector(".trilho"), total = window.CONFIG.fotos.length;
+  const atual = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
+  const conta = () => palco.querySelector("p").textContent = `${atual() + 1} de ${total}`;
+  const anda = n => trilho.scrollTo({ left: ((atual() + n + total) % total) * trilho.clientWidth, behavior: "smooth" });
+  palco.querySelector(".ant").onclick = () => anda(-1);
+  palco.querySelector(".prox").onclick = () => anda(1);
+  trilho.addEventListener("scroll", conta);
+  conta();
+}
