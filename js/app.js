@@ -214,3 +214,17 @@ background:linear-gradient(#000,#000) padding-box,linear-gradient(145deg,#fff,#6
   estilo.textContent = `@media(min-width:801px){.capa .texto{transform:none!important;left:max(0px,40vw - 66vh);top:5vh}}`;
   document.head.append(estilo);
 })();
+
+// celular: botão do menu em círculo cromado
+(() => {
+  const botao = document.querySelector("#menu");
+  botao.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+  botao.setAttribute("aria-label", "Abrir menu");
+  const estilo = document.createElement("style");
+  estilo.textContent = `@media(max-width:800px){#menu{width:54px;height:54px;padding:0;font-size:22px;color:#fff;border:3px solid transparent;border-radius:50%;
+background:linear-gradient(#000,#000) padding-box,linear-gradient(145deg,#fff,#6d727a 30%,#d9dde2 55%,#3b3f45 75%,#fff) border-box}}`;
+  document.head.append(estilo);
+  // o ícone vira X enquanto o menu está aberto
+  new MutationObserver(() => botao.firstElementChild.className = botao.getAttribute("aria-expanded") === "true" ? "fa-solid fa-xmark" : "fa-solid fa-bars")
+    .observe(botao, { attributes: true, attributeFilter: ["aria-expanded"] });
+})();
