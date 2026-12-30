@@ -151,3 +151,15 @@ if (window.CONFIG.fotos.length) {
 @media(max-width:600px){#sobre #destaques li{flex:1 1 40%;min-width:0}}`;
   document.head.append(estilo);
 })();
+
+// vídeos com moldura cromada, intercalados
+(() => {
+  const estilo = document.createElement("style");
+  estilo.textContent = `#videos{text-align:center}#videos h2{max-width:none;margin-inline:auto}#videos h2:after{margin-inline:auto}
+.clips{gap:1.5rem;align-items:start;padding-bottom:2rem}
+.clip{border-radius:28px;border:4px solid transparent;background:linear-gradient(#111,#111) padding-box,linear-gradient(145deg,#fff,#6d727a 30%,#d9dde2 55%,#3b3f45 75%,#fff) border-box;box-shadow:0 18px 40px #000c,0 0 24px #d9dde226}
+.clip:nth-child(even){transform:translateY(2rem)}
+.clip:before{content:"";position:absolute;inset:8px;border:1px solid #fff5;border-radius:18px;z-index:1;pointer-events:none}
+@media(max-width:800px){.clips{gap:.75rem}.clip{border-radius:20px}}`;
+  document.head.append(estilo);
+})();
