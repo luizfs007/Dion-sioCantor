@@ -181,3 +181,17 @@ document.addEventListener("click", ev => {
   }
   scrollTo({ top: Math.max(0, y), behavior: "smooth" });
 });
+
+// menu do topo: botões arredondados; "Orçamento" sempre destacado
+(() => {
+  const estilo = document.createElement("style");
+  estilo.textContent = `#nav{gap:10px;align-items:center}
+#nav a{border:1px solid #454a51;border-radius:99px;padding:9px 22px;text-align:center;transition:border-color .2s,background .2s,color .2s}
+#nav a:hover{border-color:#fff;color:#fff}
+#nav a.on,#nav a[href="#orcamento"]{background:linear-gradient(180deg,#fff,#aeb4bc);border-color:#fff;color:#000}
+@media(max-width:800px){#nav{align-items:stretch}}`;
+  document.head.append(estilo);
+  document.querySelectorAll("#nav a").forEach(a => a.addEventListener("click", () => {
+    document.querySelectorAll("#nav a").forEach(x => x.classList.toggle("on", x === a));
+  }));
+})();
