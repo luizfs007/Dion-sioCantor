@@ -93,14 +93,28 @@ if (window.CONFIG.fotos.length) {
 .palco p{text-align:center;margin-top:.75rem;color:#aeb4bc}
 @media(max-width:800px){.trilho button{height:60vh}.seta{top:calc(30vh - 22px);width:44px;height:44px}}`;
   document.head.append(estilo);
-  const trilho = palco.querySelector(".trilho"), total = window.CONFIG.fotos.length;
+  const trilho = palco.querySelector(".trilho"), total = () => window.CONFIG.fotos.length;
   const atual = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
-  const conta = () => palco.querySelector("p").textContent = `${atual() + 1} de ${total}`;
-  const anda = n => trilho.scrollTo({ left: ((atual() + n + total) % total) * trilho.clientWidth, behavior: "smooth" });
+  const conta = () => palco.querySelector("p").textContent = `${atual() + 1} de ${total()}`;
+  const anda = n => trilho.scrollTo({ left: ((atual() + n + total()) % total()) * trilho.clientWidth, behavior: "smooth" });
   palco.querySelector(".ant").onclick = () => anda(-1);
   palco.querySelector(".prox").onclick = () => anda(1);
   trilho.addEventListener("scroll", conta);
   conta();
+
+  // fotos novas em sequência: imagem6, imagem7... entram sozinhas
+  const testar = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(src); i.onerror = () => ok(null); i.src = src; });
+  (async () => {
+    let n = Math.max(0, ...window.CONFIG.fotos.map(f => +(f.src.match(/imagem(\d+)\./) || [])[1] || 0)) + 1;
+    for (; n <= 200; n++) {
+      const achadas = await Promise.all(["jpg", "jpeg", "JPG", "JPEG", "png", "PNG"].map(x => testar(`assets/images/imagem${n}.${x}`)));
+      const src = achadas.find(Boolean);
+      if (!src) break;
+      const i = window.CONFIG.fotos.push({ src, legenda: "" }) - 1;
+      trilho.insertAdjacentHTML("beforeend", `<button data-i="${i}" aria-label="Ampliar foto ${i + 1}"><img loading="lazy" src="${src}" alt="Show de Dionísio, foto ${i + 1}"></button>`);
+      conta();
+    }
+  })();
 }
 
 // seção de apresentação: ritmos no topo e diferenciais em cartões
